@@ -42,6 +42,11 @@ baltimore_data
 ```
 
 ```{r}
-
+library(ggplot2)
+library(ggthemes)
+baltimore_plot <- ggplot(data = baltimore_data, aes(x = date, y = total_monthly_homicides)) +
+  geom_col(data = baltimore_data, aes(fill = season)) +
+  theme_dark()
+baltimore_plot
 ```
 
