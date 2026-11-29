@@ -44,9 +44,11 @@ baltimore_data
 ```{r}
 library(ggplot2)
 library(ggthemes)
-baltimore_plot <- ggplot(data = baltimore_data, aes(x = date, y = total_monthly_homicides)) +
-  geom_col(data = baltimore_data, aes(fill = season)) +
-  geom_vline(data = baltimore_data, xintercept = as.Date("2015-04-30"), 
+baltimore_plot <- baltimore_data %>% 
+  ggplot(aes(x = date, y = total_monthly_homicides)) +
+  geom_col(aes(fill = season)) + 
+  scale_fill_manual(values = c("Summer" = "lightgrey", "Winter" = "lightblue")) +
+  geom_vline(xintercept = as.Date("2015-04-30"), 
              color = "red", linetype = "dashed", linewidth = 1.5) +
   theme_dark()
 baltimore_plot
