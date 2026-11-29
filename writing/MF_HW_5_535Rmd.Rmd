@@ -10,15 +10,10 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 
-
 ```{r}
 list.files("../data")
 ```
 
-
-```{r}
-
-```
 
 ```{r}
 
@@ -37,17 +32,14 @@ baltimore_data <- homicides %>%
          month = month(date),
          year = year(date),
          season = if_else(month(date) >= 5 & month(date) <= 10,
-                          "Summer", "Winter")) 
+                          "Summer", "Winter")) %>% 
+  group_by(season, month, year) %>% 
+  summarise(total_monthly_homicides = n()) %>%
+  mutate(date = ymd(paste(year, month, "01", sep = "-"))) %>% 
+  arrange(year, month)
 baltimore_data
+#need to change the date format? need to have a column of month, year
 ```
-```{r}
-  
-total_homicides <- baltimore_data %>% 
-  group_by(year, month, season) %>% 
-  summarise(homicides = n())
-total_homicides
-```
-
 
 ```{r}
 
