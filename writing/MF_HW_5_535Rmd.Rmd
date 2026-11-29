@@ -38,7 +38,7 @@ baltimore_data <- homicides %>%
   mutate(date = ymd(paste(year, month, "01", sep = "-"))) %>% 
   arrange(year, month) 
 baltimore_data
-#need to change the date format? need to have a column of month, year
+
 ```
 
 ```{r}
@@ -47,10 +47,16 @@ library(ggthemes)
 baltimore_plot <- baltimore_data %>% 
   ggplot(aes(x = date, y = total_monthly_homicides)) +
   geom_col(aes(fill = season)) + 
+  geom_smooth(aes(x = date, y = total_monthly_homicides), method = "loess", se = FALSE) +
   scale_fill_manual(values = c("Summer" = "lightgrey", "Winter" = "lightblue")) +
   geom_vline(xintercept = as.Date("2015-04-30"), 
              color = "red", linetype = "dashed", linewidth = 1.5) +
-  theme_dark()
+  labs(title = "Homicides in Baltimore, MD",
+       x = "Date",
+       y = "Monthly homcides") +
+  theme_dark() +
+  theme(legend.position = "bottom",
+        legend.title = element_blank())
 baltimore_plot
 
 
