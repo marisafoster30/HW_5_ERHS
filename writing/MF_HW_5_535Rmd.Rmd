@@ -44,13 +44,15 @@ baltimore_data
 ```{r}
 library(ggplot2)
 library(ggthemes)
+
 baltimore_plot <- baltimore_data %>% 
   ggplot(aes(x = date, y = total_monthly_homicides)) +
   geom_col(aes(fill = season)) + 
-  geom_smooth(aes(x = date, y = total_monthly_homicides), method = "loess", se = FALSE) +
+  geom_smooth(aes(x = date, y = total_monthly_homicides), method = "loess", span = 0.15, se = FALSE) +
   scale_fill_manual(values = c("Summer" = "lightgrey", "Winter" = "lightblue")) +
   geom_vline(xintercept = as.Date("2015-04-30"), 
              color = "red", linetype = "dashed", linewidth = 1.5) +
+  annotate("text", x = as.Date("2015-04-30"), y = 43, label = "Arrest of \nFreddie Gray") +
   labs(title = "Homicides in Baltimore, MD",
        x = "Date",
        y = "Monthly homcides") +
@@ -58,7 +60,6 @@ baltimore_plot <- baltimore_data %>%
   theme(legend.position = "bottom",
         legend.title = element_blank())
 baltimore_plot
-
 
 ```
 
